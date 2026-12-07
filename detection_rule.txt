@@ -1,0 +1,25 @@
+title: Suspicious Root User Creation or Shadow File Access
+id: 8f3a2b1c-4d5e-6f7a-8b9c-0d1e2f3a4b5c
+status: experimental
+description: Detects the creation of a root-level user account or access to the shadow file, indicating potential privilege escalation and persistence.
+author: Detection Engineer
+date: 2023/10/27
+modified: 2023/10/27
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.credential_access
+logsource:
+  product: linux
+  service: syslog
+selection:
+  - selection_useradd:
+      message|contains:
+        - 'useradd'
+        - 'UID=0'
+  - selection_sudo:
+      message|contains:
+        - 'sudo'
+        - '/etc/shadow'
+condition: selection
+level: high
