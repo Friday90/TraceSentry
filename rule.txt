@@ -1,0 +1,26 @@
+
+
+title: Linux SSH Brute Force and Shadow File Access
+id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+status: experimental
+description: Detects SSH brute force attempts (Failed password, Invalid user) and suspicious access to the shadow file via sudo.
+author: Detection Engineer
+date: 2023-10-27
+logsource:
+    product: linux
+    service: syslog
+detection:
+    selection_ssh:
+        program: sshd
+        message|contains:
+            - 'Failed password'
+            - 'Invalid user'
+    selection_shadow:
+        program: sudo
+        message|contains:
+            - '/etc/shadow'
+    condition: selection_ssh or selection_shadow
+falsepositives:
+    - Legitimate failed login attempts
+    - Legitimate shadow file access by administrators
+level: high
